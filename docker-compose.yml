@@ -1,0 +1,84 @@
+# ═══════════════════════════════════════════════════════════════
+# Docker Compose - Microservices Lab 2026
+# ═══════════════════════════════════════════════════════════════
+# 
+# Services:
+#   - api-gateway     (port 8080) - Central entry point
+#   - item-service    (port 8081) - Item management
+#   - order-service   (port 8082) - Order management
+#   - payment-service (port 8083) - Payment processing
+#
+# Usage:
+#   docker-compose build
+#   docker-compose up -d
+#
+# ═══════════════════════════════════════════════════════════════
+
+version: "3.8"
+
+services:
+  # ─── Item Service ─────────────────────────────────────────
+  item-service:
+    build:
+      context: ./item-service
+      dockerfile: Dockerfile
+    container_name: item-service
+    ports:
+      - "8081:8081"
+    env_file:
+      - ./item-service/.env
+    networks:
+      - microservices-net
+    restart: unless-stopped
+
+  # ─── Order Service ────────────────────────────────────────
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    container_name: order-service
+    ports:
+      - "8082:8082"
+    env_file:
+      - ./order-service/.env
+    networks:
+      - microservices-net
+    restart: unless-stopped
+
+  # ─── Payment Service ──────────────────────────────────────
+  payment-service:
+    build:
+      context: ./payment-service
+      dockerfile: Dockerfile
+    container_name: payment-service
+    ports:
+      - "8083:8083"
+    env_file:
+      - ./payment-service/.env
+    networks:
+      - microservices-net
+    restart: unless-stopped
+
+  # ─── API Gateway ──────────────────────────────────────────
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./api-gateway/.env
+    depends_on:
+      - item-service
+      - order-service
+      - payment-service
+    networks:
+      - microservices-net
+    restart: unless-stopped
+
+# ─── Shared Network ──────────────────────────────────────────
+networks:
+  microservices-net:
+    driver: bridge
+    name: microservices-net

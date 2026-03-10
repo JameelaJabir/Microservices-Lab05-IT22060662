@@ -1,0 +1,211 @@
+{
+  "info": {
+    "_postman_id": "microservices-lab-2026",
+    "name": "Microservices Lab 2026",
+    "description": "Complete testing collection for the Microservices Lab system.\n\nAll requests go through the API Gateway on port 8080.\n\nServices:\n- Item Service (via /items)\n- Order Service (via /orders)\n- Payment Service (via /payments)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Gateway",
+      "description": "API Gateway health and info endpoints",
+      "item": [
+        {
+          "name": "Gateway Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/",
+              "host": ["{{gateway_url}}"],
+              "path": [""]
+            },
+            "description": "Returns gateway info and available routes."
+          }
+        },
+        {
+          "name": "Gateway Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/health",
+              "host": ["{{gateway_url}}"],
+              "path": ["health"]
+            },
+            "description": "Returns health status of the API Gateway."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Item Service",
+      "description": "Item management endpoints routed through the API Gateway.",
+      "item": [
+        {
+          "name": "Get All Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/items",
+              "host": ["{{gateway_url}}"],
+              "path": ["items"]
+            },
+            "description": "Returns all items. Should include pre-loaded items: Book, Laptop, Phone."
+          }
+        },
+        {
+          "name": "Get Item by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/items/REPLACE_WITH_ITEM_ID",
+              "host": ["{{gateway_url}}"],
+              "path": ["items", "REPLACE_WITH_ITEM_ID"]
+            },
+            "description": "Returns a single item by ID. Replace REPLACE_WITH_ITEM_ID with an actual item ID from the Get All Items response."
+          }
+        },
+        {
+          "name": "Create New Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tablet\",\n  \"price\": 499.99,\n  \"quantity\": 30\n}"
+            },
+            "url": {
+              "raw": "{{gateway_url}}/items",
+              "host": ["{{gateway_url}}"],
+              "path": ["items"]
+            },
+            "description": "Creates a new item in the inventory."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Service",
+      "description": "Order management endpoints routed through the API Gateway.",
+      "item": [
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/orders",
+              "host": ["{{gateway_url}}"],
+              "path": ["orders"]
+            },
+            "description": "Returns all orders."
+          }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/orders/REPLACE_WITH_ORDER_ID",
+              "host": ["{{gateway_url}}"],
+              "path": ["orders", "REPLACE_WITH_ORDER_ID"]
+            },
+            "description": "Returns a single order by ID. Replace REPLACE_WITH_ORDER_ID with an actual order ID."
+          }
+        },
+        {
+          "name": "Create New Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemName\": \"Laptop\",\n  \"quantity\": 2,\n  \"customerName\": \"John Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway_url}}/orders",
+              "host": ["{{gateway_url}}"],
+              "path": ["orders"]
+            },
+            "description": "Creates a new order. Status will be auto-set to PENDING."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Service",
+      "description": "Payment processing endpoints routed through the API Gateway.",
+      "item": [
+        {
+          "name": "Get All Payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/payments",
+              "host": ["{{gateway_url}}"],
+              "path": ["payments"]
+            },
+            "description": "Returns all processed payments."
+          }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gateway_url}}/payments/REPLACE_WITH_PAYMENT_ID",
+              "host": ["{{gateway_url}}"],
+              "path": ["payments", "REPLACE_WITH_PAYMENT_ID"]
+            },
+            "description": "Returns a single payment by ID. Replace REPLACE_WITH_PAYMENT_ID with an actual payment ID."
+          }
+        },
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"REPLACE_WITH_ORDER_ID\",\n  \"amount\": 1999.98,\n  \"method\": \"CREDIT_CARD\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway_url}}/payments/process",
+              "host": ["{{gateway_url}}"],
+              "path": ["payments", "process"]
+            },
+            "description": "Processes a payment. Status will be auto-set to SUCCESS."
+          }
+        }
+      ]
+    }
+  ]
+}
